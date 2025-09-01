@@ -15,10 +15,10 @@ import FrameWorkBuild.resources.ExtentReporterNG;
 
 public class Listeners extends BaseTest implements ITestListener {
 
-	
 	ExtentReports extent = ExtentReporterNG.getReportObject();
 	ExtentTest test;
 	ThreadLocal<ExtentTest> extentTest = new ThreadLocal<ExtentTest>();
+
 	@Override
 	public boolean isEnabled() {
 		// TODO Auto-generated method stub
@@ -35,7 +35,7 @@ public class Listeners extends BaseTest implements ITestListener {
 	@Override
 	public void onTestSuccess(ITestResult result) {
 		// TODO Auto-generated method stub
-		extentTest.get().log(Status.PASS,"Test Passed");
+		extentTest.get().log(Status.PASS, "Test Passed");
 	}
 
 	@Override
@@ -46,15 +46,15 @@ public class Listeners extends BaseTest implements ITestListener {
 		} catch (Exception e1) {
 			e1.printStackTrace();
 		}
-		
+
 		String filePath = null;
 		try {
-			filePath = getScreenShot(result.getMethod().getMethodName(),driver);
+			filePath = getScreenShot(result.getMethod().getMethodName(), driver);
 		} catch (IOException e) {
 			e.printStackTrace();
-		} 
-		extentTest.get().addScreenCaptureFromPath(filePath,result.getMethod().getMethodName());
-			
+		}
+		extentTest.get().addScreenCaptureFromPath(filePath, result.getMethod().getMethodName());
+
 	}
 
 	@Override
@@ -116,6 +116,5 @@ public class Listeners extends BaseTest implements ITestListener {
 		// TODO Auto-generated method stub
 		super.finalize();
 	}
-	
 
 }

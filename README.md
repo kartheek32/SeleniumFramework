@@ -1,0 +1,2 @@
+# SeleniumFramework
+Ecommerce platform automation
